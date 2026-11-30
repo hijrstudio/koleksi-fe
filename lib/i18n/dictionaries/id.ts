@@ -854,6 +854,7 @@ const id = {
     error: "Pencarian sedang tidak bisa dipakai. Coba lagi sebentar lagi.",
     all: "Semua",
     seeAll: "Lihat semua {type} ({count})",
+    by: "oleh",
     external: "Dibuka di situs lain",
     types: { news: "Berita", article: "Artikel", event: "Kegiatan", video: "Video" },
   },

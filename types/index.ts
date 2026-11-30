@@ -1082,6 +1082,8 @@ export interface SearchItem {
   date: string | null;
   /** Nama media / kategori / lokasi */
   meta: string | null;
+  /** Penulis (member / admin, atau penulis di media sumber). */
+  author?: string | null;
   /** Link luar (berita dari media lain, video YouTube); null = halaman di website ini. */
   url: string | null;
 }

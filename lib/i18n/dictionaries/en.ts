@@ -856,6 +856,7 @@ const en: Dictionary = {
     error: "Search is unavailable right now. Please try again shortly.",
     all: "All",
     seeAll: "See all {type} ({count})",
+    by: "by",
     external: "Opens on another site",
     types: { news: "News", article: "Articles", event: "Events", video: "Videos" },
   },

@@ -59,7 +59,13 @@ export default function ResultCard({ item, query, locale, t }: { item: SearchIte
         )}
         <p className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-koleksi-navy-dark/60 dark:text-ink-dark/50">
           {item.date && <span>{formatPlainDate(item.date, locale, "short")}</span>}
-          {item.date && item.meta && <Dot />}
+          {item.date && (item.meta || item.author) && <Dot />}
+          {item.author && (
+            <span className="truncate">
+              {t.searchPage.by} <Highlight text={item.author} query={query} />
+            </span>
+          )}
+          {item.author && item.meta && <Dot />}
           {item.meta && <span className="truncate">{item.meta}</span>}
           {external && (
             <span className="inline-flex items-center gap-1" title={t.searchPage.external}>
