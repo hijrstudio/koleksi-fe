@@ -40,7 +40,8 @@ interface PdfViewerModalProps {
  * proteksi mutlak (file yang bisa dilihat selalu bisa di-screenshot).
  */
 export default function PdfViewerModal({ playbook, canDownload, onClose }: PdfViewerModalProps) {
-  const { t } = useI18n();
+  // PDF versi bahasa halaman (versi EN tidak ada → backend mengirim PDF Bahasa Indonesia)
+  const { locale, t } = useI18n();
 
   useEffect(() => {
     if (!playbook) return;
@@ -99,7 +100,7 @@ export default function PdfViewerModal({ playbook, canDownload, onClose }: PdfVi
             </div>
 
             {/* key: ganti playbook → viewer & state-nya mulai dari awal */}
-            <PdfPages key={playbook.id} url={`/api/playbooks/${playbook.id}/file`} />
+            <PdfPages key={`${playbook.id}-${locale}`} url={`/api/playbooks/${playbook.id}/file?lang=${locale}`} />
 
             <div className="flex items-center justify-between gap-4 border-t border-border-light px-5 py-4 dark:border-border-dark">
               {canDownload ? (
@@ -118,7 +119,7 @@ export default function PdfViewerModal({ playbook, canDownload, onClose }: PdfVi
 
               {canDownload && (
                 <a
-                  href={`/api/playbooks/${playbook.id}/download`}
+                  href={`/api/playbooks/${playbook.id}/download?lang=${locale}`}
                   className="inline-flex shrink-0 items-center gap-2 rounded-full bg-koleksi-green px-6 py-2.5 text-base font-bold leading-6 text-white transition hover:bg-koleksi-green-dark"
                 >
                   <Download size={18} aria-hidden="true" />

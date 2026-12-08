@@ -64,6 +64,8 @@ export interface LatestGuideResponse {
   title: LocalizedText;
   author: string | null;
   image: string | null;
+  /** Playbook: cover versi Inggris (kosong → cover ID). */
+  image_en?: string | null;
   slug: string | null;
   youtube_id: string | null;
   published_at: string | null;
@@ -569,6 +571,9 @@ export interface PlaybookCardResponse {
   id: number;
   title: LocalizedText;
   cover: string | null;
+  /** Cover per bahasa (EN kosong → cover ID). */
+  covers?: { id: string | null; en: string | null };
+  has_pdf_en?: boolean;
   published_at: string | null;
   updated_at: string | null;
 }

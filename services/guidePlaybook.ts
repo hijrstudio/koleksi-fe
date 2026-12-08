@@ -19,19 +19,25 @@ export async function getPlaybooks(query: PlaybookQuery = {}, locale: Locale = "
     items: res.data.map((item) => ({
       id: item.id,
       title: item.title[locale] || item.title.id,
-      cover: item.cover,
+      // Cover sesuai bahasa halaman (versi EN kosong → cover ID dari backend)
+      cover: item.covers?.[locale] ?? item.cover,
     })),
     page: res.meta.current_page,
     totalPages: Math.max(1, res.meta.last_page),
   };
 }
 
-/** Isi PDF untuk dibaca (siapa saja). Response mentah dari backend, untuk di-stream ulang. */
-export function fetchPlaybookPdf(id: number): Promise<Response> {
-  return apiFetchRaw(API_ENDPOINTS.playbookFile(id));
+/** Isi PDF untuk dibaca (siapa saja), versi bahasa `lang` (EN tidak ada → PDF ID). Response mentah untuk di-stream ulang. */
+export function fetchPlaybookPdf(id: number, lang: Locale = "id"): Promise<Response> {
+  return apiFetchRaw(`${API_ENDPOINTS.playbookFile(id)}?lang=${lang}`);
 }
 
 /** Unduh PDF atas nama member yang login (backend menolak token selain token member). */
-export function downloadPlaybookPdf(id: number, memberToken: string): Promise<Response> {
-  return apiFetchRaw(API_ENDPOINTS.memberPlaybookDownload(id), { bearer: memberToken });
+export function downloadPlaybookPdf(id: number, memberToken: string, lang: Locale = "id"): Promise<Response> {
+  return apiFetchRaw(`${API_ENDPOINTS.memberPlaybookDownload(id)}?lang=${lang}`, { bearer: memberToken });
+}
+
+/** ?lang= dari browser → "id" | "en" (nilai lain diabaikan). */
+export function playbookLang(value: string | null): Locale {
+  return value === "en" ? "en" : "id";
 }

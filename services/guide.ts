@@ -23,11 +23,12 @@ function toArticleCard(guide: LatestGuideResponse, locale: Locale): ArticleCard 
     tagColor: TAG_COLOR[guide.type],
     title,
     author: guide.author,
-    image: guide.image,
+    // Playbook di halaman EN memakai cover versi Inggris bila ada
+    image: locale === "en" && guide.image_en ? guide.image_en : guide.image,
     isVideo,
     href: guide.type === "article" && guide.slug ? `/panduan-praktis/artikel/${guide.slug}` : undefined,
     youtubeId: isVideo ? (guide.youtube_id ?? undefined) : undefined,
-    playbook: guide.type === "playbook" ? { id: guide.id, title, cover: guide.image } : undefined,
+    playbook: guide.type === "playbook" ? { id: guide.id, title, cover: locale === "en" && guide.image_en ? guide.image_en : guide.image } : undefined,
   };
 }
 
