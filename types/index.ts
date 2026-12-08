@@ -296,6 +296,12 @@ export interface AboutResponse {
     sponsor: string | null;
     mitra: string | null;
   };
+  /** Dokumen untuk halaman EN (versi Inggris, atau dokumen Indonesia bila belum ada). */
+  documents_en?: {
+    aturan_ad_art: string | null;
+    sponsor: string | null;
+    mitra: string | null;
+  };
   management: {
     period: { start_year: number; end_year: number; label: string };
     penasihat: ManagementMemberResponse[];

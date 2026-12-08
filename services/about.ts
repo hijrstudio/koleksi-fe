@@ -47,7 +47,8 @@ export async function getAboutPage(locale: Locale = "id"): Promise<AboutPageData
     misi: pick(data.misi, locale),
     syaratAnggota: pick(data.syarat_anggota, locale),
     daftarUlangAnggota: pick(data.daftar_ulang_anggota, locale),
-    documents: data.documents,
+    // Halaman EN: dokumen versi Inggris (backend sudah mengisi dokumen Indonesia bila versi Inggris belum ada)
+    documents: locale === "en" && data.documents_en ? data.documents_en : data.documents,
     management: data.management
       ? {
           periodLabel: data.management.period.label,
