@@ -1069,6 +1069,27 @@ export interface DirectoryCity {
   name: string;
 }
 
+/* ------------------------------------------------------------------ Kontak & sosial media (footer) */
+export type SocialPlatform = "instagram" | "linkedin" | "tiktok" | "youtube";
+
+export interface SitePhone {
+  number: string;
+  label: string | null;
+  whatsapp: boolean;
+  /** "tel:+62818700111" */
+  tel: string;
+  /** "https://wa.me/62818700111" bila nomor WhatsApp */
+  whatsapp_url: string | null;
+}
+
+export interface SiteContact {
+  address: string;
+  email: string | null;
+  phones: SitePhone[];
+  /** Hanya platform yang diisi di CMS. */
+  socials: Partial<Record<SocialPlatform, string>>;
+}
+
 /* ------------------------------------------------------------------ Pencarian website */
 export type SearchType = "news" | "article" | "event" | "video";
 

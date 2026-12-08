@@ -6,6 +6,8 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import I18nProvider from "@/components/i18n/I18nProvider";
 import { HTML_LANG, LOCALES, isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/server";
+import { getSiteContact } from "@/services/siteSettings";
+import SiteContactProvider from "@/components/providers/SiteContactProvider";
 import { SITE_URL, openGraph } from "@/lib/seo";
 import "../globals.css";
 
@@ -53,7 +55,7 @@ export default async function RootLayout({
 }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const dictionary = await getDictionary(lang);
+  const [dictionary, contact] = await Promise.all([getDictionary(lang), getSiteContact()]);
 
   return (
     <html
@@ -63,7 +65,9 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <I18nProvider locale={lang} dictionary={dictionary}>
-          <ThemeProvider>{children}</ThemeProvider>
+          <SiteContactProvider contact={contact}>
+            <ThemeProvider>{children}</ThemeProvider>
+          </SiteContactProvider>
         </I18nProvider>
         <GoogleAnalytics />
       </body>

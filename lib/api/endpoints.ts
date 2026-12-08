@@ -57,6 +57,7 @@ export const API_ENDPOINTS = {
   forumMembers: "/member/forum/members",
   forumLeaderboard: "/member/forum/leaderboard",
   search: "/search",
+  siteSettings: "/site-settings",
   pointsVisit: "/member/points/visit",
   pointsReadStart: "/member/points/read/start",
   pointsReadClaim: "/member/points/read/claim",

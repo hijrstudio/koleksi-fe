@@ -12,8 +12,12 @@ import SponsorSection from "@/components/home/SponsorSection";
 import SocialGrid from "@/components/home/SocialGrid";
 import { RevealGroup } from "@/components/ui/Reveal";
 import { instagramPosts, tiktokPosts } from "@/data/mockData";
+import { getSiteContact } from "@/services/siteSettings";
 
-export default function Home() {
+export default async function Home() {
+  // Data kontak di-cache (dipakai juga oleh layout), jadi tidak menambah request
+  const contact = await getSiteContact();
+
   return (
     <>
       <Header />
@@ -48,7 +52,7 @@ export default function Home() {
             title="Instagram"
             posts={instagramPosts}
             aspect="square"
-            viewAllHref="https://instagram.com"
+            viewAllHref={contact.socials.instagram ?? "https://www.instagram.com/koleksi.evclub"}
             topDivider
           />
         </RevealGroup>

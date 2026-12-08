@@ -4,18 +4,14 @@ import Image from "next/image";
 import Link from "@/components/i18n/Link";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { RiInstagramFill, RiLinkedinFill, RiYoutubeFill } from "react-icons/ri";
-import TikTokIcon from "@/components/ui/TikTokIcon";
+import { RiWhatsappLine } from "react-icons/ri";
+import { useSiteContact } from "@/components/providers/SiteContactProvider";
+import SocialLinks from "./SocialLinks";
 
-const socialLinks = [
-  { icon: RiInstagramFill, href: "https://instagram.com", label: "Instagram" },
-  { icon: RiLinkedinFill, href: "https://linkedin.com", label: "LinkedIn" },
-  { icon: TikTokIcon, href: "https://tiktok.com", label: "TikTok" },
-  { icon: RiYoutubeFill, href: "https://youtube.com", label: "YouTube" },
-];
-
+/** Alamat, e-mail, nomor HP & sosial media dari CMS (Kontak & Sosial Media). */
 export default function Footer() {
   const { t } = useI18n();
+  const contact = useSiteContact();
 
   return (
     <footer className="bg-[#072B15] text-white/70">
@@ -49,18 +45,37 @@ export default function Footer() {
                 size={18}
                 className="mt-0.5 shrink-0 text-koleksi-green"
               />
-              <span>{t.footer.address}</span>
+              <span>{contact.address}</span>
             </li>
-            <li className="flex items-center gap-2">
-              <Mail size={18} className="shrink-0 text-koleksi-green" />
-              <a href="mailto:halo@koleksi.club" className="hover:text-white">
-                halo@koleksi.club
-              </a>
-            </li>
-            <li className="flex items-center gap-2">
-              <Phone size={18} className="shrink-0 text-koleksi-green" />
-              <span>0818 700 111 / 0813 1000 2000</span>
-            </li>
+            {contact.email && (
+              <li className="flex items-center gap-2">
+                <Mail size={18} className="shrink-0 text-koleksi-green" />
+                <a href={`mailto:${contact.email}`} className="break-all hover:text-white">
+                  {contact.email}
+                </a>
+              </li>
+            )}
+            {contact.phones.map((phone) => (
+              <li key={phone.tel} className="flex items-center gap-2">
+                <Phone size={18} className="shrink-0 text-koleksi-green" />
+                <a href={phone.tel} className="hover:text-white">
+                  {phone.label ? `${phone.label}: ` : ""}
+                  {phone.number}
+                </a>
+                {phone.whatsapp_url && (
+                  <a
+                    href={phone.whatsapp_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`WhatsApp ${phone.number}`}
+                    title="WhatsApp"
+                    className="text-koleksi-green transition hover:text-white"
+                  >
+                    <RiWhatsappLine size={18} />
+                  </a>
+                )}
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -69,20 +84,11 @@ export default function Footer() {
           <h3 className="mb-4 text-base font-semibold text-white">
             {t.footer.followUs}
           </h3>
-          <div className="flex gap-3">
-            {socialLinks.map(({ icon: Icon, href, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 transition hover:border-koleksi-green hover:text-koleksi-green"
-              >
-                <Icon size={18} />
-              </a>
-            ))}
-          </div>
+          <SocialLinks
+            className="flex gap-3"
+            size={18}
+            linkClassName="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 transition hover:border-koleksi-green hover:text-koleksi-green"
+          />
         </div>
       </div>
 
