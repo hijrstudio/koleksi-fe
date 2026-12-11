@@ -331,7 +331,7 @@ const en: Dictionary = {
       profile: "Organization Profile",
       management: "Management",
       visionMission: "Vision & Mission",
-      rules: "Rules & Bylaws (AD/ART)",
+      rules: "Rules & Constitution/Bylaws (AD/ART)",
       membershipInfo: "Membership Information",
       sponsorship: "Sponsorship & Partnership",
       faq: "FAQ",

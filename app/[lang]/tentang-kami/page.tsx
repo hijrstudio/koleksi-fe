@@ -200,7 +200,7 @@ export default async function TentangKamiPage() {
           {/* Informasi Keanggotaan */}
           <RevealGroup id="informasi-keanggotaan" className="mt-24 scroll-mt-28">
             <RevealItem>
-              <SectionHeader title={t.about.membership} />
+              <SectionHeader title={t.about.tabs.membershipInfo} />
             </RevealItem>
 
             <RevealGrid className="grid grid-cols-1 gap-10 sm:grid-cols-2">

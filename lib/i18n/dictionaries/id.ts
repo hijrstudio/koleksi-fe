@@ -125,7 +125,7 @@ const id = {
     followUsShort: "Ikuti Kami",
     terms: "Syarat & Ketentuan",
     privacy: "Kebijakan Privasi",
-    copyright: "KOLEKSI CLUB. All Rights Reserved.",
+    copyright: "KOLEKSI CLUB. Hak Cipta Dilindungi Undang-Undang.",
   },
 
   pagination: {
@@ -335,8 +335,8 @@ const id = {
       visionMission: "Visi & Misi",
       rules: "Aturan & AD/ART",
       membershipInfo: "Informasi Keanggotaan",
-      sponsorship: "Sponsorship & Partnership",
-      faq: "FAQ",
+      sponsorship: "Kerjasama Sponsorship & Kemitraan",
+      faq: "Tanya Jawab Umum (FAQ)",
       contact: "Kontak Kami",
     },
     period: "Periode {period}",
