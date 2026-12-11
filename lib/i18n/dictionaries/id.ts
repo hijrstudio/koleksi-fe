@@ -648,6 +648,9 @@ const id = {
 
   form: {
     select: "Pilih",
+    search: "Cari...",
+    searchCity: "Cari kota atau provinsi...",
+    noOptions: "Tidak ada hasil yang cocok.",
     emailLabel: "Alamat e-mail",
     personalData: "Data Pribadi",
     fullName: "Nama lengkap",

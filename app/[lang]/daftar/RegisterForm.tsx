@@ -11,6 +11,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import clsx from "@/lib/clsx";
 import PasswordInput from "@/components/auth/PasswordInput";
 import SelectInput from "@/components/auth/SelectInput";
+import SearchableSelect from "@/components/auth/SearchableSelect";
 import VehicleCatalogFields from "@/components/profile/VehicleCatalogFields";
 import DatePickerInput from "@/components/auth/DatePickerInput";
 import RadioGroup from "@/components/auth/RadioGroup";
@@ -352,12 +353,13 @@ export default function RegisterForm({ regencies, brands }: RegisterFormProps) {
                 </Field>
 
                 <Field id="daftar-kota" label={t.form.city} error={errorFor("city_code")}>
-                  <SelectInput
+                  <SearchableSelect
                     id="daftar-kota"
                     options={cityOptions}
                     value={form.city_code}
-                    onChange={(e) =>
-                      set("city_code", e.target.value, {
+                    searchPlaceholder={t.form.searchCity}
+                    onChange={(value) =>
+                      set("city_code", value, {
                         district_code: "",
                         village_code: "",
                       })

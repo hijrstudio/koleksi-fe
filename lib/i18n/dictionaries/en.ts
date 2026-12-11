@@ -649,6 +649,9 @@ const en: Dictionary = {
 
   form: {
     select: "Select",
+    search: "Search...",
+    searchCity: "Search city or province...",
+    noOptions: "No matching results.",
     emailLabel: "E-mail address",
     personalData: "Personal Information",
     fullName: "Full name",

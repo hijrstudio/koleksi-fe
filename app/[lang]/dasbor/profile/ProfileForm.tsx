@@ -13,6 +13,7 @@ import clsx from "@/lib/clsx";
 import { format, useI18n } from "@/components/i18n/I18nProvider";
 import Field from "@/components/auth/FormField";
 import SelectInput from "@/components/auth/SelectInput";
+import SearchableSelect from "@/components/auth/SearchableSelect";
 import VehicleCatalogFields from "@/components/profile/VehicleCatalogFields";
 import DatePickerInput from "@/components/auth/DatePickerInput";
 import PhotoInput from "./PhotoInput";
@@ -470,12 +471,13 @@ function ProfileFields({
                 label={t.form.city}
                 error={errorFor("city_code")}
               >
-                <SelectInput
+                <SearchableSelect
                   id="profil-kota"
                   options={cityOptions}
                   value={form.city_code}
-                  onChange={(e) =>
-                    set("city_code", e.target.value, {
+                  searchPlaceholder={t.form.searchCity}
+                  onChange={(value) =>
+                    set("city_code", value, {
                       district_code: "",
                       village_code: "",
                     })
