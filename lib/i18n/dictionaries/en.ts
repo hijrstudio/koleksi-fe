@@ -125,6 +125,13 @@ const en: Dictionary = {
     copyright: "KOLEKSI CLUB. All Rights Reserved.",
   },
 
+  legal: {
+    lastUpdated: "Last updated {date}",
+    empty: "This page is being prepared. Please check back later.",
+    termsDescription: "Terms & Conditions for using the KOLEKSI website and membership.",
+    privacyDescription: "KOLEKSI Privacy Policy: how we collect, use, and protect your data.",
+  },
+
   pagination: {
     nav: "Pagination",
     previous: "Previous page",

@@ -58,6 +58,7 @@ export const API_ENDPOINTS = {
   forumLeaderboard: "/member/forum/leaderboard",
   search: "/search",
   siteSettings: "/site-settings",
+  legalPage: (slug: string) => `/legal-pages/${encodeURIComponent(slug)}`,
   pointsVisit: "/member/points/visit",
   pointsReadStart: "/member/points/read/start",
   pointsReadClaim: "/member/points/read/claim",

@@ -128,6 +128,13 @@ const id = {
     copyright: "KOLEKSI CLUB. Hak Cipta Dilindungi Undang-Undang.",
   },
 
+  legal: {
+    lastUpdated: "Terakhir diperbarui {date}",
+    empty: "Konten halaman ini sedang disiapkan. Silakan kembali lagi nanti.",
+    termsDescription: "Syarat & Ketentuan penggunaan website dan keanggotaan KOLEKSI.",
+    privacyDescription: "Kebijakan Privasi KOLEKSI: cara kami mengumpulkan, memakai, dan melindungi data Anda.",
+  },
+
   pagination: {
     nav: "Navigasi halaman",
     previous: "Halaman sebelumnya",
