@@ -13,6 +13,8 @@ export function getNavItems(t: Dictionary): NavItem[] {
       children: [
         { label: nav.practicalGuide, href: "/panduan-praktis" },
         { label: nav.forum, href: "/forum" },
+        // Juga ada di sidebar Forum; tamu diarahkan ke /masuk lalu kembali ke sini (proxy.ts, ?next=)
+        { label: nav.memberDirectory, href: "/forum/direktori-anggota" },
       ],
     },
     {

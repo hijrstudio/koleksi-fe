@@ -46,6 +46,7 @@ const en: Dictionary = {
     community: "Community",
     practicalGuide: "Practical Guide",
     forum: "Forum",
+    memberDirectory: "Member Directory",
     events: "Events",
     gallery: "Gallery",
     video: "Videos",
@@ -142,6 +143,11 @@ const en: Dictionary = {
     hero: {
       previous: "Previous slide",
       next: "Next slide",
+      joinEyebrow: "Indonesia's Electric Car Community",
+      joinTitle: "Become a KOLEKSI Member",
+      joinCta: "Join Now",
+      dashboardCta: "Go to Dashboard",
+      welcomeBack: "Welcome Back, {name}",
     },
     welcome: {
       eyebrow: "Welcome to",

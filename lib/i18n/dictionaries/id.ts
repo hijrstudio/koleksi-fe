@@ -48,6 +48,7 @@ const id = {
     community: "Komunitas",
     practicalGuide: "Panduan Praktis",
     forum: "Forum",
+    memberDirectory: "Direktori Anggota",
     events: "Kegiatan",
     gallery: "Galeri",
     video: "Video",
@@ -145,6 +146,11 @@ const id = {
     hero: {
       previous: "Slide sebelumnya",
       next: "Slide berikutnya",
+      joinEyebrow: "Komunitas Mobil Elektrik Indonesia",
+      joinTitle: "Jadilah Anggota KOLEKSI",
+      joinCta: "Daftar Anggota",
+      dashboardCta: "Masuk Dasbor",
+      welcomeBack: "Selamat Datang Kembali, {name}",
     },
     welcome: {
       eyebrow: "Selamat Datang di",

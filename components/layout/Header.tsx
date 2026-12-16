@@ -12,6 +12,7 @@ import { useI18n } from "@/components/i18n/I18nProvider";
 import clsx from "@/lib/clsx";
 import { localizePath, splitLocale } from "@/lib/i18n/config";
 import { getNavItems, isNavItemActive } from "@/lib/navigation";
+import { fetchSessionUser } from "@/lib/auth/sessionUser";
 import type { Locale } from "@/types";
 import { TbMoonFilled, TbSunHighFilled } from "react-icons/tb";
 import { ID, GB } from "country-flag-icons/react/3x2";
@@ -38,15 +39,15 @@ export default function Header({ user: serverUser }: { user?: HeaderUser }) {
   useEffect(() => {
     if (serverUser) return;
 
-    const controller = new AbortController();
-    fetch("/api/auth/me", { cache: "no-store", signal: controller.signal })
-      .then((res) => (res.ok ? res.json() : { user: null }))
-      .then((data: { user: HeaderUser | null }) => setSessionUser(data.user))
-      .catch((error: Error) => {
-        if (error.name !== "AbortError") setSessionUser(null);
-      });
+    // Satu permintaan dipakai bersama komponen lain di halaman (mis. hero beranda)
+    let active = true;
+    fetchSessionUser().then((user) => {
+      if (active) setSessionUser(user);
+    });
 
-    return () => controller.abort();
+    return () => {
+      active = false;
+    };
   }, [serverUser]);
 
   const [mobileOpen, setMobileOpen] = useState(false);
