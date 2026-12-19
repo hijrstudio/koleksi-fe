@@ -25,13 +25,20 @@ export default function Footer() {
             height={100}
           />
           <p className="mt-6 text-xs text-white/40">{t.footer.memberOf}</p>
-          <Image
-            src="/images/logo-imi.png"
-            alt="IMI"
-            width={51}
-            height={64}
-            className="mt-3"
-          />
+          <div className="mt-3 flex items-center gap-6">
+            <Image
+              src="/images/logo-imi-dki.png"
+              alt="IMI DKI Jakarta"
+              width={47}
+              height={64}
+            />
+            <Image
+              src="/images/logo-geva.png"
+              alt="GEVA - Global EV Alliance"
+              width={97}
+              height={40}
+            />
+          </div>
         </div>
 
         {/* Secretariat */}
