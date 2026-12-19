@@ -354,6 +354,7 @@ const id = {
     },
     period: "Periode {period}",
     advisors: "Penasihat",
+    committee: "Pengurus",
     noManagement: "Data kepengurusan belum tersedia.",
     vision: "Visi",
     mission: "Misi",

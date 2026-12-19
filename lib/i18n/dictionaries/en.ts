@@ -129,8 +129,10 @@ const en: Dictionary = {
   legal: {
     lastUpdated: "Last updated {date}",
     empty: "This page is being prepared. Please check back later.",
-    termsDescription: "Terms & Conditions for using the KOLEKSI website and membership.",
-    privacyDescription: "KOLEKSI Privacy Policy: how we collect, use, and protect your data.",
+    termsDescription:
+      "Terms & Conditions for using the KOLEKSI website and membership.",
+    privacyDescription:
+      "KOLEKSI Privacy Policy: how we collect, use, and protect your data.",
   },
 
   pagination: {
@@ -351,7 +353,8 @@ const en: Dictionary = {
       contact: "Contact Us",
     },
     period: "{period} Term",
-    advisors: "Advisors",
+    advisors: "Board of Advisors",
+    committee: "Committee",
     noManagement: "Management information is not available yet.",
     vision: "Vision",
     mission: "Mission",
@@ -854,9 +857,15 @@ const en: Dictionary = {
     loginToSave: "Sign in to save",
     pageTitle: "Saved",
     pageIntro: "Discussions, news, articles and events you saved.",
-    empty: "Nothing saved yet. Use the Save button on a discussion, news item, article or event.",
+    empty:
+      "Nothing saved yet. Use the Save button on a discussion, news item, article or event.",
     remove: "Remove from saved",
-    types: { discussion: "Discussion", news: "News", article: "Article", event: "Event" },
+    types: {
+      discussion: "Discussion",
+      news: "News",
+      article: "Article",
+      event: "Event",
+    },
   },
   searchPage: {
     metaTitle: "Search - KOLEKSI",
@@ -874,7 +883,12 @@ const en: Dictionary = {
     seeAll: "See all {type} ({count})",
     by: "by",
     external: "Opens on another site",
-    types: { news: "News", article: "Articles", event: "Events", video: "Videos" },
+    types: {
+      news: "News",
+      article: "Articles",
+      event: "Events",
+      video: "Videos",
+    },
   },
   share: {
     title: "Share to",
@@ -979,7 +993,8 @@ const en: Dictionary = {
     create: {
       metaTitle: "New Discussion - KOLEKSI Forum",
       title: "New Discussion",
-      intro: "Share a question, experience or idea about electric vehicles. Discussions are visible to all members right away.",
+      intro:
+        "Share a question, experience or idea about electric vehicles. Discussions are visible to all members right away.",
       category: "Category",
       chooseCategory: "Choose a category",
       titleLabel: "Title",
@@ -993,7 +1008,8 @@ const en: Dictionary = {
       removeImage: "Remove image",
       submit: "Publish Discussion",
       submitting: "Publishing...",
-      guidelines: "By publishing, you agree to follow the Community Guidelines.",
+      guidelines:
+        "By publishing, you agree to follow the Community Guidelines.",
     },
   },
 };

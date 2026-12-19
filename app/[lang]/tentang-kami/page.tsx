@@ -97,7 +97,7 @@ export default async function TentangKamiPage() {
                   <p className="text-[20px] font-bold leading-6 text-koleksi-navy-dark dark:text-white">
                     {format(t.about.period, { period: management.periodLabel })}
                   </p>
-                  <p className={`mt-4 ${BODY_TEXT} text-koleksi-navy-dark/60 dark:text-white/60`}>
+                  <p className="mt-4 text-lg font-bold leading-7 text-koleksi-navy-dark dark:text-white">
                     {t.about.advisors}
                   </p>
                 </>
@@ -125,7 +125,15 @@ export default async function TentangKamiPage() {
                     ))}
                 </RevealGrid>
 
-                <RevealGrid className="mt-16 grid grid-cols-1 gap-x-16 gap-y-6 sm:grid-cols-2">
+                {management.pengurusBidang.length > 0 && (
+                  <RevealItem>
+                    <p className="mt-16 text-lg font-bold leading-7 text-koleksi-navy-dark dark:text-white">
+                      {t.about.committee}
+                    </p>
+                  </RevealItem>
+                )}
+
+                <RevealGrid className="mt-6 grid grid-cols-1 gap-x-16 gap-y-6 sm:grid-cols-2">
                   {management.pengurusBidang.map((person) => (
                     <RevealItem key={person.id}>
                       <p className="text-base font-bold leading-6 text-koleksi-navy-dark dark:text-white">
