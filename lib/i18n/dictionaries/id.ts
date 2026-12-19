@@ -851,10 +851,10 @@ const id = {
     saved: "Tersimpan",
     loginToSave: "Masuk untuk menyimpan",
     pageTitle: "Tersimpan",
-    pageIntro: "Diskusi, berita, dan artikel yang Anda simpan.",
-    empty: "Belum ada yang disimpan. Klik tombol Simpan di diskusi, berita, atau artikel.",
+    pageIntro: "Diskusi, berita, artikel, dan kegiatan yang Anda simpan.",
+    empty: "Belum ada yang disimpan. Klik tombol Simpan di diskusi, berita, artikel, atau kegiatan.",
     remove: "Hapus dari simpanan",
-    types: { discussion: "Diskusi", news: "Berita", article: "Artikel" },
+    types: { discussion: "Diskusi", news: "Berita", article: "Artikel", event: "Kegiatan" },
   },
   searchPage: {
     metaTitle: "Pencarian - KOLEKSI",

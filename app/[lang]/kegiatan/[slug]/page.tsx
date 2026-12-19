@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "@/components/i18n/Link";
-import { ArrowLeft, Bookmark, Share } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import RichText from "@/components/ui/RichText";
+import ContentActions from "@/components/ui/ContentActions";
+import { openGraph, plainExcerpt } from "@/lib/seo";
 import SectionContainer from "@/components/ui/SectionContainer";
 import { getEventDetail } from "@/services/event";
 import { getDictionary, getLocale } from "@/lib/i18n/server";
@@ -17,9 +19,17 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const item = await getEventDetail(slug, await getLocale());
+  const locale = await getLocale();
+  const item = await getEventDetail(slug, locale);
+  if (!item) return {};
 
-  return item ? { title: `${item.title} - KOLEKSI` } : {};
+  // Preview link saat dibagikan: judul, ringkasan & foto kegiatan
+  const description = plainExcerpt(item.description);
+  return {
+    title: `${item.title} - KOLEKSI`,
+    description,
+    ...openGraph({ title: item.title, description, image: item.image, type: "article", locale }),
+  };
 }
 
 export default async function KegiatanDetailPage({
@@ -142,22 +152,7 @@ export default async function KegiatanDetailPage({
                 </div>
               )}
 
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  className="flex items-center gap-2 rounded-full bg-koleksi-green px-5 py-2.5 text-sm font-bold text-white transition hover:bg-koleksi-green-dark"
-                >
-                  <Bookmark size={16} />
-                  {t.common.save}
-                </button>
-                <button
-                  type="button"
-                  className="flex items-center gap-2 rounded-full border border-border-light px-5 py-2.5 text-sm font-bold text-koleksi-navy-dark transition hover:border-koleksi-navy-deep dark:border-border-dark dark:text-ink-dark"
-                >
-                  <Share size={16} />
-                  {t.common.share}
-                </button>
-              </div>
+              <ContentActions bookmark={{ type: "event", slug }} shareTitle={item.title} />
 
               {item.related.length > 0 && (
                 <div>

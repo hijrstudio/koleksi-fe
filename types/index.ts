@@ -1160,7 +1160,7 @@ export interface NumberedPage<T> {
 
 /* ------------------------------------------------------------------ Simpanan (bookmark) member */
 
-export type BookmarkType = "discussion" | "news" | "article";
+export type BookmarkType = "discussion" | "news" | "article" | "event";
 
 export interface BookmarkTarget {
   type: BookmarkType;

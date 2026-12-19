@@ -853,10 +853,10 @@ const en: Dictionary = {
     saved: "Saved",
     loginToSave: "Sign in to save",
     pageTitle: "Saved",
-    pageIntro: "Discussions, news and articles you saved.",
-    empty: "Nothing saved yet. Use the Save button on a discussion, news item or article.",
+    pageIntro: "Discussions, news, articles and events you saved.",
+    empty: "Nothing saved yet. Use the Save button on a discussion, news item, article or event.",
     remove: "Remove from saved",
-    types: { discussion: "Discussion", news: "News", article: "Article" },
+    types: { discussion: "Discussion", news: "News", article: "Article", event: "Event" },
   },
   searchPage: {
     metaTitle: "Search - KOLEKSI",

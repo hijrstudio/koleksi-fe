@@ -1,6 +1,6 @@
 import type { BookmarkTarget, BookmarkType } from "@/types";
 
-export const BOOKMARK_TYPES: readonly BookmarkType[] = ["discussion", "news", "article"];
+export const BOOKMARK_TYPES: readonly BookmarkType[] = ["discussion", "news", "article", "event"];
 
 /** Validasi target simpanan dari input pengguna (tipe dikenal + slug aman). */
 export function isBookmarkTarget(value: unknown): value is BookmarkTarget {
@@ -23,5 +23,7 @@ export function bookmarkHref(target: BookmarkTarget): string {
       return `/berita/${target.slug}`;
     case "article":
       return `/panduan-praktis/artikel/${target.slug}`;
+    case "event":
+      return `/kegiatan/${target.slug}`;
   }
 }
