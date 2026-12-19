@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Play } from "lucide-react";
 import SectionContainer from "@/components/ui/SectionContainer";
 import SectionHeader from "@/components/ui/SectionHeader";
 import ViewAllLink from "@/components/ui/ViewAllLink";
@@ -54,6 +55,11 @@ export default function SocialGrid({
                   className="object-cover transition duration-500 group-hover:scale-105"
                   sizes="(min-width: 640px) 25vw, 50vw"
                 />
+                {post.isVideo && (
+                  <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white">
+                    <Play size={14} fill="currentColor" aria-hidden="true" />
+                  </span>
+                )}
               </div>
             </a>
           </RevealItem>

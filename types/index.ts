@@ -231,6 +231,8 @@ export interface SocialPost {
   image: string;
   caption?: string;
   href: string;
+  /** Video / Reels: gambar = sampulnya, ditandai ikon putar. */
+  isVideo?: boolean;
 }
 
 /** GET /member/notifications — notifikasi tersimpan (riwayat). Teks disusun website dari `type` + `params`. */

@@ -11,12 +11,13 @@ import PartnerKami from "@/components/home/PartnerKami";
 import SponsorSection from "@/components/home/SponsorSection";
 import SocialGrid from "@/components/home/SocialGrid";
 import { RevealGroup } from "@/components/ui/Reveal";
-import { instagramPosts, tiktokPosts } from "@/data/mockData";
+import { tiktokPosts } from "@/data/mockData";
 import { getSiteContact } from "@/services/siteSettings";
+import { getInstagramPosts } from "@/services/instagram";
 
 export default async function Home() {
   // Data kontak di-cache (dipakai juga oleh layout), jadi tidak menambah request
-  const contact = await getSiteContact();
+  const [contact, instagramPosts] = await Promise.all([getSiteContact(), getInstagramPosts()]);
 
   return (
     <>
