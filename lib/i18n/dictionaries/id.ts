@@ -102,6 +102,10 @@ const id = {
         title: "Balasan baru",
         body: "{actor} membalas komentar Anda di “{title}”.",
       },
+      "forum.discussion_new": {
+        title: "Diskusi baru di forum",
+        body: "{actor} membuat diskusi “{title}”.",
+      },
       "account.password_changed": {
         title: "Kata sandi diubah",
         body: "Kata sandi akun KOLEKSI Anda diubah pada {date}.",

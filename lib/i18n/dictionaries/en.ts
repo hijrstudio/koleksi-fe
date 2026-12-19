@@ -99,6 +99,10 @@ const en: Dictionary = {
         title: "New reply",
         body: "{actor} replied to your comment in “{title}”.",
       },
+      "forum.discussion_new": {
+        title: "New forum discussion",
+        body: "{actor} started a discussion “{title}”.",
+      },
       "account.password_changed": {
         title: "Password changed",
         body: "Your KOLEKSI account password was changed on {date}.",
