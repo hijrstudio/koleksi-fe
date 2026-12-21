@@ -12,6 +12,7 @@ import SectionContainer from "@/components/ui/SectionContainer";
 import { getEventDetail } from "@/services/event";
 import { getDictionary, getLocale } from "@/lib/i18n/server";
 import { format } from "@/lib/i18n/config";
+import RegistrationCard from "./RegistrationCard";
 
 export async function generateMetadata({
   params,
@@ -140,6 +141,8 @@ export default async function KegiatanDetailPage({
 
             {/* Right widget -- tanpa guideline & ornament. */}
             <aside className="flex flex-col gap-10">
+              {item.registration && <RegistrationCard slug={slug} settings={item.registration} t={t} locale={locale} />}
+
               {item.registrationInfo && (
                 <div className="rounded-[10px] bg-koleksi-navy-dark/[0.0333] p-5 dark:bg-white/5">
                   <h2 className="text-xl leading-6 font-bold text-koleksi-navy-dark dark:text-ink-dark">

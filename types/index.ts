@@ -179,11 +179,59 @@ export interface EventDetailResponse {
     category: EventCategoryResponse;
     description: LocalizedText;
     registration_info: LocalizedText | null;
+    registration: EventRegistrationSettings | null;
     latitude: number | null;
     longitude: number | null;
     maps_url: string | null;
   };
   related: EventResponse[];
+}
+
+/** Pendaftaran berbayar yang dibuka di CMS. Tanggal Y-m-d (WIB, hari terakhir ikut dihitung). */
+export interface EventRegistrationSettings {
+  state: "open" | "closed" | "full";
+  closes_at: string;
+  /** false = satu harga per orang (price_adult) untuk semua peserta; usia tidak ditanyakan. */
+  price_by_age: boolean;
+  price_adult: number;
+  price_child: number;
+  /** Di bawah usia ini = anak; tepat di usia ini dewasa. */
+  child_max_age: number;
+  /** Di bawah usia ini = balita (gratis). */
+  toddler_max_age: number;
+  quota: number | null;
+  seats_left: number | null;
+  /** Kosong = ukuran kaos tidak ditanyakan. */
+  shirt_sizes: string[];
+  max_participants: number;
+}
+
+export interface EventRegistrationInput {
+  phone: string;
+  /** age null = dewasa. Kategori & harga ditentukan backend. */
+  participants: { name: string; age: number | null; shirt_size: string | null }[];
+}
+
+/** Item GET /member/event-registrations ("Kegiatan Saya"). */
+export interface EventRegistration {
+  code: string;
+  status: "pending" | "confirmed" | "cancelled";
+  phone: string;
+  persons: number;
+  total: number;
+  can_pay: boolean;
+  needs_refund: boolean;
+  refunded_at: string | null;
+  cancel_reason: string | null;
+  created_at: string | null;
+  participants: {
+    name: string;
+    category: "adult" | "child" | "toddler" | "general";
+    age: number | null;
+    price: number;
+    shirt_size: string | null;
+  }[];
+  event: EventResponse;
 }
 
 export interface EventDetail extends EventListItem {
@@ -193,6 +241,8 @@ export interface EventDetail extends EventListItem {
   description: string;
   /** HTML tersanitasi; null kalau kosong. */
   registrationInfo: string | null;
+  /** null kalau pendaftaran tidak dibuka lewat website. */
+  registration: EventRegistrationSettings | null;
   /** "lat,lng" untuk embed Google Maps; null kalau koordinat belum diisi. */
   mapQuery: string | null;
   mapsUrl: string | null;
@@ -246,7 +296,8 @@ export interface MemberNotification {
   params: Partial<
     Record<
       | "changed_at" | "amount" | "period_label" | "renewal_date" | "active_until" | "days_left" | "no_lambung"
-      | "actor_name" | "discussion_slug" | "discussion_title",
+      | "actor_name" | "discussion_slug" | "discussion_title"
+      | "event_slug" | "event_title" | "event_title_en",
       string | number
     >
   >;

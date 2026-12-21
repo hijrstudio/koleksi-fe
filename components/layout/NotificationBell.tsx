@@ -7,6 +7,7 @@ import { TbBellFilled } from "react-icons/tb";
 import {
   BadgeCheck,
   Bell,
+  CalendarCheck,
   CalendarClock,
   CircleAlert,
   KeyRound,
@@ -105,7 +106,7 @@ function notificationRow(n: MemberNotification, t: Dictionary, locale: Locale): 
     amount: typeof n.params.amount === "number" ? formatRupiah(n.params.amount) : "",
     number: typeof n.params.no_lambung === "number" ? `#${String(n.params.no_lambung).padStart(3, "0")}` : "",
     actor: typeof n.params.actor_name === "string" ? n.params.actor_name : "",
-    title: typeof n.params.discussion_title === "string" ? n.params.discussion_title : "",
+    title: String((locale === "en" && n.params.event_title_en) || n.params.event_title || n.params.discussion_title || ""),
   };
   // Notifikasi forum → buka diskusinya (slug divalidasi: link tetap di dalam website)
   const discussionSlug = typeof n.params.discussion_slug === "string" && /^[a-z0-9-]{1,190}$/.test(n.params.discussion_slug)
@@ -120,7 +121,9 @@ function notificationRow(n: MemberNotification, t: Dictionary, locale: Locale): 
         ? BadgeCheck
         : n.type.startsWith("forum.")
           ? MessageSquare
-          : Bell,
+          : n.type.startsWith("event.")
+            ? CalendarCheck
+            : Bell,
     // Tipe yang belum dikenal website: teks (bahasa Indonesia) dari backend
     title: known?.title ?? n.title,
     body: known ? format(known.body, values) : n.message,
@@ -128,7 +131,9 @@ function notificationRow(n: MemberNotification, t: Dictionary, locale: Locale): 
       ? "/dasbor/profile/ubah-kata-sandi"
       : discussionSlug
         ? `/forum/diskusi/${discussionSlug}`
-        : "/dasbor",
+        : n.type.startsWith("event.")
+          ? "/dasbor/kegiatan"
+          : "/dasbor",
     unread: !n.read,
     time: relativeTime(n.created_at, locale),
     notificationId: n.id,

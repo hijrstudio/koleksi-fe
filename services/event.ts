@@ -21,7 +21,7 @@ import type {
  *   bulan sama     -> "3–5 September 2026"
  *   beda bulan     -> "30 September – 2 Oktober 2026"
  */
-function formatDateRange(start: string, end: string, locale: Locale): string {
+export function formatDateRange(start: string, end: string, locale: Locale): string {
   const formatter = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "id-ID", {
     day: "numeric",
     month: "long",
@@ -130,6 +130,7 @@ export async function getEventDetail(slug: string, locale: Locale = "id"): Promi
       location: data.location,
       description: data.description[locale] || data.description.id,
       registrationInfo: richTextOrNull(data.registration_info?.[locale] || data.registration_info?.id),
+      registration: data.registration ?? null,
       mapQuery: hasCoordinates ? `${data.latitude},${data.longitude}` : null,
       mapsUrl: data.maps_url,
       related: related.map((event) => toListItem(event, locale)),

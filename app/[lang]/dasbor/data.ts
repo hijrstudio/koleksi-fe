@@ -89,9 +89,9 @@ export const MEMBER_COUNTS: Record<
 );
 
 /** Kartu Riwayat: key = ?kategori= sekaligus kunci judul/deskripsi di dictionary (t.dashboard.historyCards). */
-export const RIWAYAT_KATEGORI = ["semua", "tersimpan", "forum", "transaksi"] as const;
+export const RIWAYAT_KATEGORI = ["semua", "kegiatan", "tersimpan", "forum", "transaksi"] as const;
 
 // TODO: halaman riwayat belum ada -- href disiapkan dulu.
 export const riwayatHref = (kategori: (typeof RIWAYAT_KATEGORI)[number]) =>
-  // Item tersimpan punya halaman sendiri (simpanan diskusi, berita, artikel)
-  kategori === "tersimpan" ? "/dasbor/tersimpan" : `/dasbor/riwayat?kategori=${kategori}`;
+  // Kegiatan yang didaftar & item tersimpan punya halaman sendiri
+  kategori === "tersimpan" || kategori === "kegiatan" ? `/dasbor/${kategori}` : `/dasbor/riwayat?kategori=${kategori}`;

@@ -135,7 +135,7 @@ export default async function DasborPage() {
               <RevealItem>
                 <h2 className={sectionTitleClass}>{t.dashboard.history}</h2>
               </RevealItem>
-              <RevealGrid className="mt-6 grid grid-cols-2 gap-4 sm:gap-6.5 lg:grid-cols-4">
+              <RevealGrid className="mt-6 grid grid-cols-2 gap-4 sm:gap-6.5 lg:grid-cols-5">
                 {RIWAYAT_KATEGORI.map((kategori) => ({ kategori, ...t.dashboard.historyCards[kategori] })).map((card) => (
                   <RevealItem key={card.kategori}>
                     <Link
