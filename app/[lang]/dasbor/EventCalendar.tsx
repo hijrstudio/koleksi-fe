@@ -6,13 +6,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import clsx from "@/lib/clsx";
 import { format, useI18n } from "@/components/i18n/I18nProvider";
+import type { EventCalendarDay } from "@/types";
 
-export interface CalendarEvent {
-  /** ISO "YYYY-MM-DD". */
-  date: string;
-  slug: string;
-  title: string;
-}
+export type CalendarEvent = EventCalendarDay;
 
 // Label hari mengikuti desain (S M T W T F S, mulai Minggu); nama lengkap
 // untuk screen reader.

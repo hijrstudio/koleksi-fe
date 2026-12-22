@@ -6,6 +6,7 @@ export const API_ENDPOINTS = {
   latestEvents: "/events/latest",
   events: "/events",
   eventCategories: "/events/categories",
+  eventCalendar: "/events/calendar",
   eventDetail: (slug: string) => `/events/${encodeURIComponent(slug)}`,
   partners: "/partners",
   sponsors: "/sponsors",

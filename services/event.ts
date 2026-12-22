@@ -3,6 +3,8 @@ import { API_ENDPOINTS } from "@/lib/api/endpoints";
 import type {
   ActivityCard,
   ApiCollection,
+  EventCalendarDay,
+  EventCalendarResponse,
   EventCategory,
   EventCategoryResponse,
   EventDetail,
@@ -107,6 +109,39 @@ export async function getEventCategories(locale: Locale = "id"): Promise<EventCa
     id: category.id,
     name: category.name[locale] || category.name.id,
   }));
+}
+
+/** Semua hari dari start s.d. end (Y-m-d, inklusif). UTC supaya tidak geser hari karena zona waktu. */
+function eachDay(start: string, end: string): string[] {
+  const days: string[] = [];
+  const cur = new Date(`${start}T00:00:00Z`);
+  const last = new Date(`${end || start}T00:00:00Z`);
+  while (cur <= last) {
+    days.push(cur.toISOString().slice(0, 10));
+    cur.setUTCDate(cur.getUTCDate() + 1);
+  }
+  return days;
+}
+
+/**
+ * Kalender Dasbor: kegiatan published dari 6 bulan lalu s.d. 12 bulan ke depan (default backend),
+ * dipecah per hari. Kalau API gagal, kembalikan [] supaya Dasbor tetap render.
+ */
+export async function getCalendarEvents(locale: Locale = "id"): Promise<EventCalendarDay[]> {
+  try {
+    const { data } = await apiFetch<EventCalendarResponse>(API_ENDPOINTS.eventCalendar, {
+      revalidate: 60,
+      tags: ["events"],
+    });
+
+    return data.flatMap((event) => {
+      const title = event.title[locale] || event.title.id;
+      return eachDay(event.start_date, event.end_date).map((date) => ({ date, slug: event.slug, title }));
+    });
+  } catch (error) {
+    console.error("[getCalendarEvents]", error);
+    return [];
+  }
 }
 
 /** Isi rich text dianggap kosong kalau tanpa teks (mis. "<p></p>" dari editor). */

@@ -138,6 +138,19 @@ export interface EventListResponse {
   meta: { current_page: number; last_page: number; per_page: number; total: number };
 }
 
+/** Response mentah GET /events/calendar (tanpa paginasi). Tanggal Y-m-d, end_date selalu terisi. */
+export interface EventCalendarResponse {
+  data: { id: number; title: LocalizedText; slug: string; start_date: string; end_date: string }[];
+}
+
+/** Satu hari kegiatan di kalender Dasbor (kegiatan multi-hari muncul di tiap harinya). */
+export interface EventCalendarDay {
+  /** ISO "YYYY-MM-DD". */
+  date: string;
+  slug: string;
+  title: string;
+}
+
 /** Response mentah GET /events/categories. */
 export interface EventCategoryResponse {
   id: number;

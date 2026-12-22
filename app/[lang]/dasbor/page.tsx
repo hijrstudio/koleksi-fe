@@ -6,11 +6,11 @@ import LegalFooter from "@/components/layout/LegalFooter";
 import NoticeBanner from "@/components/ui/NoticeBanner";
 import clsx from "@/lib/clsx";
 import { RevealGrid, RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { getKegiatanDays, kegiatanList } from "@/app/[lang]/kegiatan/data";
+import { getCalendarEvents } from "@/services/event";
 import MemberMap from "./MemberMap";
 import ProfileCard from "./ProfileCard";
 import PaymentCard from "./PaymentCard";
-import EventCalendar, { type CalendarEvent } from "./EventCalendar";
+import EventCalendar from "./EventCalendar";
 import { requireMember } from "@/services/memberAuth";
 import { getDictionary, getLocale } from "@/lib/i18n/server";
 import { RIWAYAT_KATEGORI, riwayatHref, toDashboardProfile } from "./data";
@@ -48,13 +48,7 @@ export default async function DasborPage() {
 
   // Dihitung di server -- client cukup terima tanggal + slug + judul, bukan
   // seluruh isi kegiatan.
-  const calendarEvents: CalendarEvent[] = kegiatanList.flatMap((k) =>
-    getKegiatanDays(k).map((date) => ({
-      date,
-      slug: k.slug,
-      title: k.title,
-    })),
-  );
+  const calendarEvents = await getCalendarEvents(locale);
 
   return (
     <>
