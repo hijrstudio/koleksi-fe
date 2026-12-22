@@ -10,6 +10,7 @@ const TABS = [
   { id: "kepengurusan", key: "management" },
   { id: "visi-misi", key: "visionMission" },
   { id: "aturan-adart", key: "rules" },
+  { id: "profil-koleksi", key: "koleksiProfile" },
   { id: "informasi-keanggotaan", key: "membershipInfo" },
   { id: "sponsorship-partnership", key: "sponsorship" },
   { id: "faq", key: "faq" },

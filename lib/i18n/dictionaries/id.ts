@@ -359,6 +359,7 @@ const id = {
       management: "Kepengurusan",
       visionMission: "Visi & Misi",
       rules: "Aturan & AD/ART",
+      koleksiProfile: "Profil KOLEKSI",
       membershipInfo: "Informasi Keanggotaan",
       sponsorship: "Kerjasama Sponsorship & Kemitraan",
       faq: "Tanya Jawab Umum (FAQ)",

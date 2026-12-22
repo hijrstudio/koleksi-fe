@@ -359,6 +359,7 @@ const en: Dictionary = {
       management: "Management",
       visionMission: "Vision & Mission",
       rules: "Rules & Constitution/Bylaws (AD/ART)",
+      koleksiProfile: "KOLEKSI Profile",
       membershipInfo: "Membership Information",
       sponsorship: "Sponsorship & Partnership",
       faq: "FAQ",

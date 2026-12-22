@@ -205,6 +205,33 @@ export default async function TentangKamiPage() {
             </RevealItem>
           </RevealGroup>
 
+          {/* Profil KOLEKSI */}
+          <RevealGroup id="profil-koleksi" className="mt-24 scroll-mt-28">
+            <RevealItem>
+              <SectionHeader title={t.about.tabs.koleksiProfile} />
+            </RevealItem>
+
+            <RevealItem>
+              {documents.profil_koleksi ? (
+                <>
+                  <p className={`${BODY_TEXT} text-koleksi-navy-dark/60 dark:text-white/60`}>
+                    {t.about.pdfDocument}
+                  </p>
+                  <a
+                    href={documents.profil_koleksi}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`mt-4 ${DOC_BUTTON_CLASS}`}
+                  >
+                    {t.common.view}
+                  </a>
+                </>
+              ) : (
+                <EmptyNote>{t.about.noDocument}</EmptyNote>
+              )}
+            </RevealItem>
+          </RevealGroup>
+
           {/* Informasi Keanggotaan */}
           <RevealGroup id="informasi-keanggotaan" className="mt-24 scroll-mt-28">
             <RevealItem>
