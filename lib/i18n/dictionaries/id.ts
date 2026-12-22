@@ -274,11 +274,11 @@ const id = {
         "Belum ada video kegiatan. Nantikan dokumentasi kegiatan KOLEKSI di sini.",
       noResults: "Tidak ada video yang cocok dengan pencarian ini.",
     },
-    phases: { ongoing: "On Going", upcoming: "On Plan", done: "Done" },
+    phases: { upcoming: "Akan Datang", ongoing: "Berlangsung", done: "Selesai" },
     error: "Gagal memuat kegiatan. Silakan coba lagi.",
     empty: "Tidak ada kegiatan yang cocok dengan pencarian/filter ini.",
     emptyPhase:
-      "Tidak ada kegiatan {phase} yang cocok dengan pencarian/filter ini.",
+      "Tidak ada kegiatan \"{phase}\" yang cocok dengan pencarian/filter ini.",
     time: "Waktu",
     location: "Lokasi",
     mapTitle: "Peta lokasi: {place}",

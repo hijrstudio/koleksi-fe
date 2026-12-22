@@ -1,7 +1,7 @@
 import type { EventPhase } from "@/types";
 
 /** Tab fase di /kegiatan (label dari dictionary: t.events.phases). */
-export const PHASE_TABS = ["ongoing", "upcoming", "done"] as const satisfies readonly EventPhase[];
+export const PHASE_TABS = ["upcoming", "ongoing", "done"] as const satisfies readonly EventPhase[];
 
 /** Status di data contoh (mock) dasbor. */
 export const STATUS_OPTIONS = ["On Going", "On Plan", "Done"] as const;
