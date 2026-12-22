@@ -861,6 +861,8 @@ export interface MemberEditProfile {
   tgl_lahir: string | null;
   jenis_kelamin: "L" | "P" | null;
   alamat: string | null;
+  kit_same_address: boolean;
+  kit_address: string | null;
   city: Region | null;
   district: Region | null;
   village: Region | null;

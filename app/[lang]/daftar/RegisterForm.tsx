@@ -17,6 +17,7 @@ import DatePickerInput from "@/components/auth/DatePickerInput";
 import RadioGroup from "@/components/auth/RadioGroup";
 import FileDropzone from "@/components/auth/FileDropzone";
 import Field from "@/components/auth/FormField";
+import KitAddressField from "@/components/profile/KitAddressField";
 import {
   authErrorClass,
   authInputClass,
@@ -419,6 +420,15 @@ export default function RegisterForm({ regencies, brands }: RegisterFormProps) {
                     {...invalid("village_code", "daftar-kelurahan")}
                   />
                 </Field>
+
+                <KitAddressField
+                  idPrefix="daftar"
+                  same={form.kit_same_address}
+                  address={form.kit_address}
+                  error={errorFor("kit_address")}
+                  onSameChange={(value) => set("kit_same_address", value)}
+                  onAddressChange={(value) => set("kit_address", value)}
+                />
               </div>
             </section>
 

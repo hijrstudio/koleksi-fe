@@ -31,7 +31,11 @@ function readValues(formData: FormData): ProfileFormValues {
     PROFILE_FIELDS.map((key) => [key, String(formData.get(key) ?? "").trim()]),
   );
 
-  return values as unknown as ProfileFormValues;
+  return {
+    ...values,
+    // Checkbox tiba sebagai teks "true"/"false"; "false" tetap truthy kalau tidak diubah.
+    kit_same_address: formData.get("kit_same_address") !== "false",
+  } as unknown as ProfileFormValues;
 }
 
 /** Hanya field yang dikenal yang diteruskan ke backend (whitelist), dalam format API. */
@@ -51,6 +55,8 @@ function toBackendBody(
     jenis_kelamin: v.jenis_kelamin,
     no_hp: v.no_hp,
     alamat: v.alamat,
+    kit_same_address: v.kit_same_address ? "1" : "0",
+    kit_address: v.kit_same_address ? "" : v.kit_address.trim(),
     city_code: v.city_code,
     district_code: v.district_code,
     village_code: v.village_code,

@@ -35,7 +35,11 @@ function readValues(formData: FormData): RegisterFormValues {
     }),
   );
 
-  return values as unknown as RegisterFormValues;
+  return {
+    ...values,
+    // Checkbox tiba sebagai teks "true"/"false"; "false" tetap truthy kalau tidak diubah.
+    kit_same_address: formData.get("kit_same_address") !== "false",
+  } as unknown as RegisterFormValues;
 }
 
 /** Hanya field yang dikenal yang diteruskan ke backend (whitelist), dalam format API. */
@@ -53,6 +57,8 @@ function toBackendBody(v: RegisterFormValues, documents: File[]): FormData {
     jenis_kelamin: v.jenis_kelamin,
     no_hp: v.no_hp,
     alamat: v.alamat,
+    kit_same_address: v.kit_same_address ? "1" : "0",
+    kit_address: v.kit_same_address ? "" : v.kit_address.trim(),
     city_code: v.city_code,
     district_code: v.district_code,
     village_code: v.village_code,

@@ -46,6 +46,10 @@ export interface ProfileFormValues {
   jenis_kelamin: "" | "L" | "P";
   no_hp: string;
   alamat: string;
+  /** Paket starter kit dikirim ke alamat domisili. */
+  kit_same_address: boolean;
+  /** Alamat paket kalau beda dengan domisili (ditulis lengkap). */
+  kit_address: string;
   city_code: string;
   district_code: string;
   village_code: string;
@@ -64,7 +68,7 @@ export interface ProfileFormValues {
 }
 
 export const PROFILE_FIELDS = [
-  "nama_lengkap", "nama_panggilan", "tgl_lahir", "jenis_kelamin", "no_hp", "alamat",
+  "nama_lengkap", "nama_panggilan", "tgl_lahir", "jenis_kelamin", "no_hp", "alamat", "kit_same_address", "kit_address",
   "city_code", "district_code", "village_code", "has_vehicle",
   "vin", "plat_kode", "plat_nomor", "plat_seri", "plat_status", "vehicle_brand_id", "vehicle_model_id",
   "brand_other", "model_other", "tahun",
@@ -135,6 +139,10 @@ export function validateProfile(f: ProfileFormValues, docs: DocumentCheck, m: Di
   }
 
   if (f.alamat.length > 500) e.alamat = m.addressMax;
+  if (!f.kit_same_address) {
+    if (!f.kit_address.trim()) e.kit_address = m.kitAddressRequired;
+    else if (f.kit_address.length > 500) e.kit_address = m.addressMax;
+  }
   if (f.district_code && !f.city_code) e.city_code = m.cityFirst;
   if (f.village_code && !f.district_code) e.district_code = m.districtFirst;
 

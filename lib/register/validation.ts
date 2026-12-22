@@ -50,6 +50,8 @@ export const EMPTY_REGISTER_VALUES: RegisterFormValues = {
   jenis_kelamin: "",
   no_hp: "",
   alamat: "",
+  kit_same_address: true,
+  kit_address: "",
   city_code: "",
   district_code: "",
   village_code: "",
@@ -103,6 +105,9 @@ export function validateRegister(
     if (!v.vehicle_brand_id) e.vehicle_brand_id = m.brandRequired;
     else if (v.vehicle_brand_id !== OTHER_OPTION && !v.vehicle_model_id) e.vehicle_model_id = m.modelRequired;
   }
+
+  // Pendaftar baru menerima paket starter kit: alamat domisili wajib kalau paket dikirim ke sana
+  if (v.kit_same_address && !v.alamat.trim()) e.alamat = m.addressForKit;
 
   if (v.heard_from.length > 60) e.heard_from = m.invalidChoice;
 

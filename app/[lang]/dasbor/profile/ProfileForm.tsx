@@ -12,6 +12,7 @@ import { FileText, X } from "lucide-react";
 import clsx from "@/lib/clsx";
 import { format, useI18n } from "@/components/i18n/I18nProvider";
 import Field from "@/components/auth/FormField";
+import KitAddressField from "@/components/profile/KitAddressField";
 import SelectInput from "@/components/auth/SelectInput";
 import SearchableSelect from "@/components/auth/SearchableSelect";
 import VehicleCatalogFields from "@/components/profile/VehicleCatalogFields";
@@ -94,6 +95,8 @@ function toValues(p: MemberEditProfile): ProfileFormValues {
     jenis_kelamin: p.jenis_kelamin ?? "",
     no_hp: p.no_hp ?? "",
     alamat: p.alamat ?? "",
+    kit_same_address: p.kit_same_address ?? true,
+    kit_address: p.kit_address ?? "",
     city_code: p.city?.code ?? "",
     district_code: p.district?.code ?? "",
     village_code: p.village?.code ?? "",
@@ -537,6 +540,15 @@ function ProfileFields({
                   {...invalid("village_code", "profil-kelurahan")}
                 />
               </Field>
+
+              <KitAddressField
+                idPrefix="profil"
+                same={form.kit_same_address}
+                address={form.kit_address}
+                error={errorFor("kit_address")}
+                onSameChange={(value) => set("kit_same_address", value)}
+                onAddressChange={(value) => set("kit_address", value)}
+              />
             </div>
           </section>
 
