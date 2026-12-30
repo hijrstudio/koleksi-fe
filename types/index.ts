@@ -611,6 +611,8 @@ export interface InfographicCardResponse {
   title: LocalizedText;
   category: GuideCategoryResponse;
   image: string | null;
+  /** Semua gambar berurutan (gambar utama dulu); lebih dari 1 = slider di popup. */
+  images?: string[];
   published_at: string | null;
 }
 
@@ -630,6 +632,8 @@ export interface InfographicListItem {
   title: string;
   category: VideoCategory;
   image: string | null;
+  /** Semua gambar (minimal berisi gambar utama jika ada). */
+  images: string[];
 }
 
 export interface InfographicPage {

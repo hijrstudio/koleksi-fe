@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+import { Images } from "lucide-react";
 import SearchFilterBar from "@/components/ui/SearchFilterBar";
 import FilterDropdown from "@/components/ui/FilterDropdown";
 import Pagination from "@/components/ui/Pagination";
 import clsx from "@/lib/clsx";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import type { InfographicListItem, InfographicPage, VideoCategory } from "@/types";
+import InfographicViewer from "./InfographicViewer";
 
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const INFOGRAFIS_PER_PAGE = 6;
@@ -51,16 +52,6 @@ export default function InfographicList({
     [],
   );
 
-  // Popup: tutup dengan tombol Esc
-  useEffect(() => {
-    if (!activeItem) return;
-
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") setActiveItem(null);
-    }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeItem]);
 
   async function load(next: Filters, page: number) {
     // Batalkan request sebelumnya supaya hasil lama tidak menimpa hasil terbaru
@@ -152,7 +143,7 @@ export default function InfographicList({
           <motion.button
             key={item.id}
             type="button"
-            onClick={() => item.image && setActiveItem(item)}
+            onClick={() => item.images.length > 0 && setActiveItem(item)}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
@@ -171,6 +162,12 @@ export default function InfographicList({
                   className="object-cover transition duration-500 group-hover:scale-105"
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 />
+              )}
+              {item.images.length > 1 && (
+                <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-1 text-xs font-bold text-white">
+                  <Images size={14} aria-hidden="true" />
+                  {item.images.length}
+                </span>
               )}
             </div>
             <span className="mt-5 inline-flex w-fit items-center rounded-full bg-badge-liputan px-2.5 py-1 text-xs font-bold text-koleksi-navy-dark">
@@ -193,39 +190,13 @@ export default function InfographicList({
       )}
 
       <AnimatePresence>
-        {activeItem?.image && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
-            onClick={() => setActiveItem(null)}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="relative aspect-236/300 h-[85vh] max-w-[90vw] overflow-hidden rounded-2xl bg-black"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                type="button"
-                onClick={() => setActiveItem(null)}
-                aria-label={t.common.close}
-                className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white transition hover:bg-black/70"
-              >
-                <X size={18} />
-              </button>
-              <Image
-                src={activeItem.image}
-                alt={activeItem.title}
-                fill
-                className="object-contain"
-                sizes="90vw"
-              />
-            </motion.div>
-          </motion.div>
+        {activeItem && activeItem.images.length > 0 && (
+          <InfographicViewer
+            key={activeItem.id}
+            title={activeItem.title}
+            images={activeItem.images}
+            onClose={() => setActiveItem(null)}
+          />
         )}
       </AnimatePresence>
     </div>

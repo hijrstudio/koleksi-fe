@@ -35,6 +35,7 @@ export async function getInfographics(
       title: item.title[locale] || item.title.id,
       category: toCategory(item.category, locale),
       image: item.image,
+      images: item.images?.length ? item.images : item.image ? [item.image] : [],
     })),
     page: res.meta.current_page,
     totalPages: Math.max(1, res.meta.last_page),
